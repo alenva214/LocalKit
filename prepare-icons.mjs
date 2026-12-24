@@ -1,0 +1,4 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const names={"count":"text-cursor-input","json":"braces","base64":"binary","decode":"file-code","unique":"list-filter","sort":"arrow-down-a-z","urlencode":"link","urldecode":"unlink","upper":"case-upper","lower":"case-lower","hash":"fingerprint","password":"key-round","uuid":"hash","resize":"scaling","convert":"image","compress":"minimize2","metadata":"shield-check","age":"calendar-days","percent":"percent"};
+const icons=Object.fromEntries(Object.entries(names).map(([id,name])=>[id,readFileSync('node_modules/lucide-static/icons/'+name+'.svg','utf8')]));
+writeFileSync('icons.generated.js','export default '+JSON.stringify(icons));
